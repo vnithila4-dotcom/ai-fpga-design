@@ -1,4 +1,6 @@
-export const API = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8787";
+export const API = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
+
+const backendUnavailable = "Cannot reach the Studio backend. Start the app with ./start-studio.sh.";
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -9,7 +11,7 @@ async function req<T>(method: string, path: string, body?: unknown): Promise<T> 
   try {
     res = await fetch(API + path, { method, headers: body !== undefined ? { "Content-Type": "application/json" } : undefined, body: body !== undefined ? JSON.stringify(body) : undefined });
   } catch {
-    throw new ApiError(0, `Cannot reach the backend at ${API}. Start it with: cd backend && .venv/bin/uvicorn app.main:app --port 8787`);
+    throw new ApiError(0, backendUnavailable);
   }
   if (!res.ok) {
     let detail = res.statusText;
@@ -74,7 +76,7 @@ export async function streamAgent(pid: string, message: string, onEvent: (e: Age
     res = await fetch(`${API}/api/projects/${pid}/agent`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message }), signal });
   } catch (e: any) {
     if (e?.name === "AbortError") return;
-    throw new ApiError(0, `Cannot reach the backend at ${API}`);
+    throw new ApiError(0, backendUnavailable);
   }
   if (!res.ok) {
     let d = res.statusText; try { d = (await res.json()).detail; } catch {}

@@ -4,6 +4,7 @@ __pycache__/
 .DS_Store
 .env
 .env.*
+!backend/.env.example
 .streamlit/secrets.toml
 *.vcd
 *.out

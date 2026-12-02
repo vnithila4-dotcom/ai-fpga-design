@@ -38,9 +38,10 @@ if ((${#need[@]})); then
 fi
 { iverilog -V 2>&1 | head -1; } || true; yosys -V || true
 
-say "2/6 Node.js (needs >= 20)"
-command -v node >/dev/null || die "Node.js not found. Install Node 20+ (https://nodejs.org or 'brew install node') and re-run."
-(( $(node -p 'process.versions.node.split(".")[0]') >= 20 )) || die "Node $(node -v) is too old; need >= 20."
+say "2/6 Node.js (needs >= 20.9)"
+command -v node >/dev/null || die "Node.js not found. Install Node 20.9+ (https://nodejs.org or 'brew install node') and re-run."
+node -e 'const [major, minor] = process.versions.node.split(".").map(Number); process.exit(major < 20 || (major === 20 && minor < 9) ? 1 : 0)' ||
+  die "Node $(node -v) is too old; need >= 20.9."
 node -v; npm -v
 
 say "3/6 Python backend environment at $VENV"
@@ -60,7 +61,6 @@ if ((ICLOUD)); then   # iCloud skips *.nosync items; symlink the big generated d
   done
 fi
 (cd frontend && npm install --no-audit --no-fund)
-[[ -f frontend/.env.local ]] || echo "NEXT_PUBLIC_API_URL=http://127.0.0.1:8787" > frontend/.env.local
 
 say "5/6 Configuration (backend/.env)"
 if [[ ! -f backend/.env ]]; then cp backend/.env.example backend/.env; echo "created backend/.env from template"; fi
@@ -83,7 +83,8 @@ say "6/6 Verification"
 if ((SKIP_TESTS)); then echo "tests skipped"; else
   (cd backend && "$VENV/bin/python" -m pytest tests -q) || die "Backend tests failed — see output above."
 fi
-(cd frontend && npx tsc --noEmit) && echo "frontend type-check OK"
+(cd frontend && npm run typecheck)
+echo "frontend type-check OK"
 
 cat <<MSG
 
