@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.model
+.env
+.env.*
+.streamlit/secrets.toml
+*.vcd
+*.out
+*.vvp
+*.log
+report.json
