@@ -1,0 +1,1 @@
+{"name":"Traffic light controller","description":"Two-road intersection FSM with programmable green/yellow durations.","language":"Verilog","clock_mhz":50,"reset":"active-high synchronous","testbench":"tb/traffic_light_tb.v","difficulty":"Intermediate","tags":["fsm","timer"]}

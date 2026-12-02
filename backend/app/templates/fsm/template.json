@@ -1,0 +1,1 @@
+{"name":"Finite state machine","description":"Overlapping '1011' sequence detector (Moore FSM).","language":"Verilog","clock_mhz":100,"reset":"active-high synchronous","testbench":"tb/seq_detect_tb.v","difficulty":"Beginner","tags":["fsm"]}

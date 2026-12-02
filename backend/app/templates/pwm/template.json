@@ -1,0 +1,1 @@
+{"name":"PWM generator","description":"N-bit PWM with runtime duty-cycle input.","language":"Verilog","clock_mhz":50,"reset":"active-high synchronous","testbench":"tb/pwm_tb.v","difficulty":"Beginner","tags":["pwm","sequential"]}

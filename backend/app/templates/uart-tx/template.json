@@ -1,0 +1,1 @@
+{"name":"UART transmitter","description":"8N1 UART transmitter (default 115200 baud @ 50 MHz).","language":"Verilog","clock_mhz":50,"reset":"active-high synchronous","testbench":"tb/uart_tx_tb.v","difficulty":"Intermediate","tags":["uart","fsm","serial"]}

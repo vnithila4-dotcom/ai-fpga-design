@@ -1,0 +1,7 @@
+# Optional hardened tool runner:  docker build -f Dockerfile.tools -t fpga-studio-tools:latest .
+# With TOOL_RUNNER=auto the backend then runs iverilog/vvp/yosys inside this image with --network none.
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends iverilog yosys && rm -rf /var/lib/apt/lists/*
+RUN useradd -m runner
+USER runner
+WORKDIR /work

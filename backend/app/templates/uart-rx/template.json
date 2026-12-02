@@ -1,0 +1,1 @@
+{"name":"UART receiver","description":"8N1 UART receiver with mid-bit sampling, 2-FF synchroniser and framing-error flag.","language":"Verilog","clock_mhz":50,"reset":"active-high synchronous","testbench":"tb/uart_rx_tb.v","difficulty":"Intermediate","tags":["uart","fsm","serial"]}

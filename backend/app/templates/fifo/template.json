@@ -1,0 +1,1 @@
+{"name":"Synchronous FIFO","description":"Parameterised single-clock FIFO with full/empty flags and occupancy count.","language":"Verilog","clock_mhz":100,"reset":"active-high synchronous","testbench":"tb/fifo_tb.v","difficulty":"Intermediate","tags":["fifo","memory"]}

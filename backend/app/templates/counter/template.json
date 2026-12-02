@@ -1,0 +1,1 @@
+{"name":"Binary counter","description":"Parameterised up-counter with enable, synchronous reset and wrap flag.","language":"Verilog","clock_mhz":100,"reset":"active-high synchronous","testbench":"tb/counter_tb.v","difficulty":"Beginner","tags":["counter","sequential"]}

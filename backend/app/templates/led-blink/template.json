@@ -1,0 +1,1 @@
+{"name":"LED blink","description":"Blinks an LED at a configurable rate by dividing the board clock.","language":"Verilog","clock_mhz":50,"reset":"active-high synchronous","testbench":"tb/led_blink_tb.v","difficulty":"Beginner","tags":["clock divider","sequential"]}
